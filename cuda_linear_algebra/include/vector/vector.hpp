@@ -3,7 +3,7 @@
 #include <vector>
 #include <cuda_runtime.h>
 #include <cuda/cmath>
-#include "cuda_safety.hpp"
+#include "../cuda_safety.hpp"
 
 struct vec_t
 {
