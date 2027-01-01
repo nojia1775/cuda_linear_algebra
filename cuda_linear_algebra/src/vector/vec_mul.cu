@@ -13,6 +13,9 @@ vec_t   vec_mul(const vec_t& vec, float scalar)
     size_t vector_size = vec.size;
     size_t bytes = vector_size * sizeof(float);
 
+    if (vector_size == 0)
+        throw std::runtime_error("vec_mul error: vector empty");
+
     vec_t result = {
         .size = vector_size,
         .data = new float[vector_size],

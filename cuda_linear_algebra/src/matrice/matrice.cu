@@ -4,8 +4,11 @@
 
 mat_t   init_mat(size_t row, size_t col, const std::vector<float>& data)
 {
+    if (row * col == 0)
+        throw std::runtime_error("init_mat error: row and col must be greater than 0");
+
     if (row * col != data.size())
-        throw std::runtime_error("init_matrice error: row * col must be equal to data.size");
+        throw std::runtime_error("init_mat error: row * col must be equal to data.size");
 
     mat_t   mat;
     mat.col = col;

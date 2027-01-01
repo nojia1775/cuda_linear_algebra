@@ -13,6 +13,9 @@ vec_t   vec_sub(const vec_t& a, const vec_t& b)
     if (a.size != b.size)
         throw std::runtime_error("vec_sub error: different size of vectors");
 
+    if (a.size == 0)
+        throw std::runtime_error("vec_sub error: vector empty");
+
     size_t vector_size = a.size;
     size_t bytes = vector_size * sizeof(float);
 

@@ -5,19 +5,10 @@ int main(void)
 {   
     try
     {
-        vec_t a, b, c;
+        vec_t a;
 
         a = init_vec({1, 2, 3});
-        std::cout << "A =" << std::endl;
-        display_vec(a);
-
-        b = init_vec({3, 1, 2});
-        std::cout << "B =" << std::endl;
-        display_vec(b);
-
-        c = cross_product(a, b);
-        std::cout << "C = A x B = " << std::endl;
-        display_vec(c);
+        std::cout << "norm(A) = " << vec_norm(a) << std::endl;
     }
     catch (const std::exception& e)
     {

@@ -5,6 +5,9 @@
 
 vec_t   init_vec(const std::vector<float>& data)
 {
+    if (data.empty())
+        throw std::runtime_error("init_vec error: data empty");
+
     vec_t vec = {
         .size = data.size(),
         .data = new float[data.size()],
@@ -18,6 +21,9 @@ vec_t   init_vec(const std::vector<float>& data)
 
 vec_t   init_vec(size_t size, float value)
 {
+    if (size == 0)
+        throw std::runtime_error("init_vec error: size must be greater than 0");
+
     vec_t vec = {
         .size = size,
         .data = new float[size],
@@ -31,6 +37,9 @@ vec_t   init_vec(size_t size, float value)
 
 vec_t   init_vec(size_t size)
 {
+    if (size == 0)
+        throw std::runtime_error("init_vec error: size must be greater than 0");
+
     std::srand(std::time(nullptr));
 
      vec_t vec = {

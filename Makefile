@@ -10,7 +10,8 @@ LIB_SRC     := cuda_linear_algebra/src/matrice/matrice.cu \
 				cuda_linear_algebra/src/vector/vec_mul.cu \
 				cuda_linear_algebra/src/vector/vec_sub.cu \
 				cuda_linear_algebra/src/vector/dot_product.cu \
-				cuda_linear_algebra/src/vector/cross_product.cu
+				cuda_linear_algebra/src/vector/cross_product.cu \
+				cuda_linear_algebra/src/vector/vec_norm.cu
 
 INC_DIR		:= cuda_linear_algebra/include
 BUILD_DIR   := build

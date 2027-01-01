@@ -14,7 +14,7 @@ __global__ void gpu_dot_product(const float *a, const float *b, float *c, const 
 
     __syncthreads();
 
-    for (unsigned int s = blockDim.x / 2 ; s > 0 ; s >>= 1)
+    for (unsigned int s = blockDim.x / 2 ; s > 0 ; s /= 2)
     {
         if (threadIdx.x < s)
             sum[threadIdx.x] += sum[threadIdx.x + s];
@@ -29,6 +29,9 @@ float   dot_product(const vec_t& a, const vec_t& b)
 {
     if (a.size != b.size)
         throw std::runtime_error("dot_product error: different size of vectors");
+
+    if (a.size == 0)
+        throw std::runtime_error("dot_product error: vector empty");
 
     size_t vector_size = a.size;
     size_t bytes = vector_size * sizeof(float);
