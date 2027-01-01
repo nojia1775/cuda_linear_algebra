@@ -1,5 +1,6 @@
 #include "cuda_linear_algebra/include/cuda_linear_algebra.hpp"
 #include <iostream>
+#include <cuda/cmath>
 
 int main(void)
 {   
@@ -8,7 +9,8 @@ int main(void)
         vec_t a;
 
         a = init_vec({34567, 0});
-        std::cout << "norm(A) = " << vec_norm(a) << std::endl;
+        vec_t b = a;
+
     }
     catch (const std::exception& e)
     {

@@ -23,3 +23,5 @@ float   dot_product(const vec_t& a, const vec_t& b);
 vec_t   cross_product(const vec_t& a, const vec_t& b);
 float   vec_norm(const vec_t& vec);
 vec_t   vec_normalised(const vec_t& vec);
+bool    vec_approx_equal(const vec_t& a, const vec_t& b);
+bool    linear(const vec_t& a, const vec_t& b);

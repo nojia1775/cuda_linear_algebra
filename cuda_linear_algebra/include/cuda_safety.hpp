@@ -5,6 +5,8 @@
 
 #define THREADS 256
 
+#define EPSILON 1e-6
+
 #define CUDA_CHECK(call) do { \
     cudaError_t err = (call); \
     if (err != cudaSuccess) \

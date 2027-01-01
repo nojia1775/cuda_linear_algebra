@@ -64,3 +64,29 @@ void    display_vec(const vec_t& vec)
             printf("]\n");
     }
 }
+
+bool    vec_approx_equal(const vec_t& a, const vec_t& b)
+{
+    if (a.size != b.size)
+        return false;
+
+    for (int i = 0 ; i < a.size ; i++)
+        if (std::abs(a.data[i] - b.data[i]) > EPSILON)
+            return false;
+
+    return true;
+}
+
+bool    linear(const vec_t& a, const vec_t& b)
+{
+    if (a.size != b.size)
+        return false;
+    
+    float scalar = a.data[0] / b.data[0];
+
+    for (int i = 1 ; i < a.size ; i++)
+        if ((b.data[i] == 0 && a.data[i] != 0) || std::abs(a.data[i] / b.data[i] - scalar) > EPSILON)
+            return false;
+
+    return true;
+}
