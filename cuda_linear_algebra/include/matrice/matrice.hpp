@@ -1,6 +1,5 @@
 #pragma once
 
-#include <stdlib.h>
 #include <vector>
 
 struct  mat_t
@@ -10,5 +9,5 @@ struct  mat_t
     float   *data;
 };
 
-mat_t   init_matrice(int row, int col, std::vector<float> data);
+mat_t   init_mat(size_t row, size_t col, const std::vector<float>& data);
 void    display_mat(const mat_t& mat);

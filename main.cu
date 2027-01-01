@@ -1,21 +1,29 @@
-#include "cuda_linear_algebra/include/matrice.hpp"
+#include "cuda_linear_algebra/include/cuda_linear_algebra.hpp"
 #include <iostream>
 
 int main(void)
 {
 
-    mat_t   a;
+    vec_t a, b, c;
 
     try
     {
-        a = init_matrice(2, 2, {1, 2, 3, 4});
+        a = init_vec(10);
+        std::cout << "A =" << std::endl;
+        display_vec(a);
+
+        b = init_vec(10);
+        std::cout << "B =" << std::endl;
+        display_vec(b);
+
+        c = vec_add(a, b);
+        std::cout << "C = A + B = " << std::endl;
+        display_vec(c);
     }
-    catch (std::runtime_error e)
+    catch (const std::exception& e)
     {
         std::cerr << e.what() << std::endl;
         return 1;
     }
-    
-    display_mat(a);
     return 0;
 }

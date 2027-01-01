@@ -1,7 +1,8 @@
-#include "matrice.hpp"
+#include "matrice/matrice.hpp"
 #include <iostream>
+#include <stdio.h>
 
-mat_t   init_matrice(int row, int col, std::vector<float> data)
+mat_t   init_mat(size_t row, size_t col, const std::vector<float>& data)
 {
     if (row * col != data.size())
         throw std::runtime_error("init_matrice error: row * col must be equal to data.size");
@@ -35,7 +36,7 @@ void    display_mat(const mat_t& mat)
                 printf("[\n");
             if (j == 0)
                 printf("[");
-            std::cout << '\t' << mat.data[i * mat.row + j];
+            printf("\t%f", mat.data[i * mat.row + j]);
             if (j == mat.col - 1)
                 printf("]\n");
             if (i == mat.row - 1 && j == mat.col - 1)
