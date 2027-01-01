@@ -3,7 +3,7 @@
 
 __global__ void gpu_vec_add(const float *a, const float *b, float *c, const size_t size)
 {
-    unsigned int i = blockIdx.x * blockDim.x + threadIdx.x;
+    size_t i = static_cast<size_t>(blockIdx.x) * blockDim.x + threadIdx.x;
 
     if (i < size)
         c[i] = a[i] + b[i];

@@ -4,10 +4,12 @@
 int main(void)
 {
 
-    vec_t a, b, c;
-
+    
     try
     {
+        vec_t a, b;
+        float c;
+
         a = init_vec(10);
         std::cout << "A =" << std::endl;
         display_vec(a);
@@ -16,9 +18,9 @@ int main(void)
         std::cout << "B =" << std::endl;
         display_vec(b);
 
-        c = vec_sub(a, b);
-        std::cout << "C = A + B = " << std::endl;
-        display_vec(c);
+        c = dot_product(a, b);
+        std::cout << "C = A . B = " << std::endl;
+        std::cout << "C = " << c << std::endl;
     }
     catch (const std::exception& e)
     {
