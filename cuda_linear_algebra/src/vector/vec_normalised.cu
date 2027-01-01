@@ -24,7 +24,7 @@ vec_t   vec_normalised(const vec_t& vec)
 
     unsigned int blocks = static_cast<unsigned int>((vector_size + THREADS - 1) / THREADS);
 
-    gpu_vec_normalised<<<blocks, THREADS>>>(vec.data, norm, vector_size);
+    gpu_vec_normalised<<<blocks, THREADS>>>(dev_vec.ptr, norm, vector_size);
 
     CUDA_CHECK(cudaGetLastError());
 

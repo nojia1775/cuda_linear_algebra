@@ -49,5 +49,5 @@ float   vec_norm(const vec_t& vec)
 
     CUDA_CHECK(cudaMemcpy(&result, dev_result.ptr, sizeof(float), cudaMemcpyDeviceToHost));
 
-    return sqrt(result);
+    return std::sqrt(result);
 }
