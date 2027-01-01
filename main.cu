@@ -16,7 +16,7 @@ int main(void)
         std::cout << "B =" << std::endl;
         display_vec(b);
 
-        c = vec_add(a, b);
+        c = vec_sub(a, b);
         std::cout << "C = A + B = " << std::endl;
         display_vec(c);
     }

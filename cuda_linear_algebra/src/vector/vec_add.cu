@@ -1,9 +1,7 @@
 #include "vector/vector.hpp"
 #include <iostream>
 
-
-
-__global__ void gpu_vec_add(const float *a, const float *b, float *c, size_t size)
+__global__ void gpu_vec_add(const float *a, const float *b, float *c, const size_t size)
 {
     unsigned int i = blockIdx.x * blockDim.x + threadIdx.x;
 
@@ -14,7 +12,7 @@ __global__ void gpu_vec_add(const float *a, const float *b, float *c, size_t siz
 vec_t   vec_add(const vec_t& a, const vec_t& b)
 {
     if (a.size != b.size)
-        throw std::runtime_error("vec_add error: addition of vectors of different size is impossible");
+        throw std::runtime_error("vec_add error: different size of vectors");
 
     size_t vector_size = a.size;
     size_t bytes = vector_size * sizeof(float);

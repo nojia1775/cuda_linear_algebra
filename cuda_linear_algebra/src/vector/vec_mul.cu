@@ -1,6 +1,6 @@
 #include "vector/vector.hpp"
 
-__global__ void gpu_vec_mul(float *vec, float scalar, size_t size)
+__global__ void gpu_vec_mul(float *vec, float scalar, const size_t size)
 {
     unsigned int i = blockIdx.x * blockDim.x + threadIdx.x;
 

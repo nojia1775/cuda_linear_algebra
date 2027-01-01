@@ -18,3 +18,4 @@ void    display_vec(const vec_t& vec);
 
 vec_t   vec_add(const vec_t& a, const vec_t& b);
 vec_t   vec_mul(const vec_t& vec, float scalar);
+vec_t   vec_sub(const vec_t& a, const vec_t& b);
