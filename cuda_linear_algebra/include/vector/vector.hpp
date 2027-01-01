@@ -3,6 +3,7 @@
 #include <vector>
 #include <cuda_runtime.h>
 #include <cuda/cmath>
+#include "cuda_safety.hpp"
 
 struct vec_t
 {
@@ -16,3 +17,4 @@ vec_t   init_vec(size_t size);
 void    display_vec(const vec_t& vec);
 
 vec_t   vec_add(const vec_t& a, const vec_t& b);
+vec_t   vec_mul(const vec_t& vec, float scalar);

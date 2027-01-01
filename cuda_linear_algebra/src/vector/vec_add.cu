@@ -1,9 +1,11 @@
 #include "vector/vector.hpp"
 #include <iostream>
 
-__global__ void gpu_vec_add(float *a, float *b, float *c, size_t size)
+
+
+__global__ void gpu_vec_add(const float *a, const float *b, float *c, size_t size)
 {
-    int i = blockIdx.x * blockDim.x + threadIdx.x;
+    unsigned int i = blockIdx.x * blockDim.x + threadIdx.x;
 
     if (i < size)
         c[i] = a[i] + b[i];
@@ -17,33 +19,23 @@ vec_t   vec_add(const vec_t& a, const vec_t& b)
     size_t vector_size = a.size;
     size_t bytes = vector_size * sizeof(float);
 
-    float *dev_a, *dev_b, *dev_c = nullptr;
+    safe_device_t dev_a(bytes), dev_b(bytes), dev_c(bytes);
 
-    cudaMalloc(&dev_a, bytes);
-    cudaMalloc(&dev_b, bytes);
-    cudaMalloc(&dev_c, bytes);
+    CUDA_CHECK(cudaMemcpy(dev_a.ptr, a.data, bytes, cudaMemcpyHostToDevice));
+    CUDA_CHECK(cudaMemcpy(dev_b.ptr, b.data, bytes, cudaMemcpyHostToDevice));
 
-    cudaMemcpy(dev_a, a.data, bytes, cudaMemcpyHostToDevice);
-    cudaMemcpy(dev_b, b.data, bytes, cudaMemcpyHostToDevice);
-    cudaMemset(dev_c, 0, bytes);
+    unsigned int blocks = static_cast<unsigned int>((vector_size + THREADS - 1) / THREADS);
 
-    int threads = vector_size;
-    int blocks = (vector_size + 255) / 256;
+    gpu_vec_add<<<blocks, THREADS>>>(dev_a.ptr, dev_b.ptr, dev_c.ptr, vector_size);
 
-    gpu_vec_add<<<blocks, threads>>>(dev_a, dev_b, dev_c, vector_size);
-
-    cudaDeviceSynchronize();
+    CUDA_CHECK(cudaGetLastError());
 
     vec_t c = {
         .size = vector_size,
         .data = new float[vector_size],
     };
 
-    cudaMemcpy(c.data, dev_c, bytes, cudaMemcpyDeviceToHost);
-
-    cudaFree(dev_a);
-    cudaFree(dev_b);
-    cudaFree(dev_c);
+    CUDA_CHECK(cudaMemcpy(c.data, dev_c.ptr, bytes, cudaMemcpyDeviceToHost));
 
     return c;
 }
