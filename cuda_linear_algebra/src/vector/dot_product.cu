@@ -42,6 +42,7 @@ float   dot_product(const vec_t& a, const vec_t& b)
 
     CUDA_CHECK(cudaMemcpy(dev_a.ptr, a.data, bytes, cudaMemcpyHostToDevice));
     CUDA_CHECK(cudaMemcpy(dev_b.ptr, b.data, bytes, cudaMemcpyHostToDevice));
+    CUDA_CHECK(cudaMemset(dev_c.ptr, 0, sizeof(float)));
 
     unsigned int blocks = static_cast<unsigned int>((vector_size + THREADS - 1) / THREADS);
 

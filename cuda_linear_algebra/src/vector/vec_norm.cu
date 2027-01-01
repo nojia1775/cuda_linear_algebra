@@ -24,9 +24,6 @@ __global__ void gpu_vec_norm(const float *vec, float *result, const size_t size)
 
     if (threadIdx.x == 0)
         atomicAdd(result, sum[0]);
-
-    if (threadIdx.x == 0)
-        *result = sqrt(*result);
 }
 
 float   vec_norm(const vec_t& vec)
@@ -42,6 +39,7 @@ float   vec_norm(const vec_t& vec)
     safe_device_t dev_vec(bytes), dev_result(sizeof(float));
 
     CUDA_CHECK(cudaMemcpy(dev_vec.ptr, vec.data, bytes, cudaMemcpyHostToDevice));
+    CUDA_CHECK(cudaMemset(dev_result.ptr, 0, sizeof(float)));
 
     unsigned int blocks = static_cast<unsigned int>((vector_size + THREADS - 1) / THREADS);
 
@@ -51,5 +49,5 @@ float   vec_norm(const vec_t& vec)
 
     CUDA_CHECK(cudaMemcpy(&result, dev_result.ptr, sizeof(float), cudaMemcpyDeviceToHost));
 
-    return result;
+    return sqrt(result);
 }

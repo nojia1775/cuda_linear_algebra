@@ -7,7 +7,7 @@ int main(void)
     {
         vec_t a;
 
-        a = init_vec({1, 2, 3});
+        a = init_vec({34567, 0});
         std::cout << "norm(A) = " << vec_norm(a) << std::endl;
     }
     catch (const std::exception& e)
