@@ -35,7 +35,7 @@ float   dot_product(const vec_t& a, const vec_t& b)
 
     float c;
 
-    safe_device_t dev_a(bytes), dev_b(bytes), dev_c(1);
+    safe_device_t dev_a(bytes), dev_b(bytes), dev_c(sizeof(float));
 
     CUDA_CHECK(cudaMemcpy(dev_a.ptr, a.data, bytes, cudaMemcpyHostToDevice));
     CUDA_CHECK(cudaMemcpy(dev_b.ptr, b.data, bytes, cudaMemcpyHostToDevice));
