@@ -2,25 +2,22 @@
 #include <iostream>
 
 int main(void)
-{
-
-    
+{   
     try
     {
-        vec_t a, b;
-        float c;
+        vec_t a, b, c;
 
-        a = init_vec(10);
+        a = init_vec({1, 2, 3});
         std::cout << "A =" << std::endl;
         display_vec(a);
 
-        b = init_vec(10);
+        b = init_vec({3, 1, 2});
         std::cout << "B =" << std::endl;
         display_vec(b);
 
-        c = dot_product(a, b);
-        std::cout << "C = A . B = " << std::endl;
-        std::cout << "C = " << c << std::endl;
+        c = cross_product(a, b);
+        std::cout << "C = A x B = " << std::endl;
+        display_vec(c);
     }
     catch (const std::exception& e)
     {

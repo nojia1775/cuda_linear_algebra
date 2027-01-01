@@ -3,17 +3,14 @@
 #include <stdlib.h>
 #include <ctime>
 
-vec_t   init_vec(size_t size, const std::vector<float>& data)
+vec_t   init_vec(const std::vector<float>& data)
 {
-    if (data.size() != size)
-        throw std::runtime_error("init_vec error: data and size must be equal");
-
     vec_t vec = {
-        .size = size,
-        .data = new float[size],
+        .size = data.size(),
+        .data = new float[data.size()],
     };
 
-    for (int i = 0 ; i < size ; i++)
+    for (int i = 0 ; i < data.size() ; i++)
         vec.data[i] = data[i];
 
     return vec;
