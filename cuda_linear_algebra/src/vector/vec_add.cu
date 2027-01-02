@@ -1,5 +1,6 @@
 #include "vector/vector.hpp"
 #include <iostream>
+#include <chrono>
 
 __global__ void gpu_vec_add(const float *a, const float *b, float *c, const size_t size)
 {
@@ -22,6 +23,8 @@ vec_t   vec_add(const vec_t& a, const vec_t& b)
 
     safe_device_t dev_a(bytes), dev_b(bytes), dev_c(bytes);
 
+    const auto start_gpu = std::chrono::steady_clock::now();
+
     CUDA_CHECK(cudaMemcpy(dev_a.ptr, a.data, bytes, cudaMemcpyHostToDevice));
     CUDA_CHECK(cudaMemcpy(dev_b.ptr, b.data, bytes, cudaMemcpyHostToDevice));
 
@@ -37,6 +40,23 @@ vec_t   vec_add(const vec_t& a, const vec_t& b)
     };
 
     CUDA_CHECK(cudaMemcpy(c.data, dev_c.ptr, bytes, cudaMemcpyDeviceToHost));
+
+    const auto end_gpu = std::chrono::steady_clock::now();
+
+    const auto start_cpu = std::chrono::steady_clock::now();
+
+    vec_t vec_cpu = {
+        .size = vector_size,
+        .data = new float[vector_size],
+    };
+
+    for (int i = 0 ; i < vector_size ; i++)
+        vec_cpu.data[i] = a.data[i] + b.data[i];
+
+    const auto end_cpu = std::chrono::steady_clock::now();
+
+    std::cout << "GPU = " << std::chrono::duration_cast<std::chrono::microseconds>(end_gpu - start_gpu).count() << std::endl;
+    std::cout << "CPU = " << std::chrono::duration_cast<std::chrono::microseconds>(end_cpu - start_cpu).count() << std::endl;
 
     return c;
 }

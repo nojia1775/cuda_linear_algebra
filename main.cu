@@ -6,11 +6,9 @@ int main(void)
 {   
     try
     {
-        vec_t a;
-
-        a = init_vec({34567, 0});
-        vec_t b = a;
-
+        vec_t a = init_vec(1e9);
+        vec_t b = init_vec(1e9);
+        vec_add(a, b);
     }
     catch (const std::exception& e)
     {
