@@ -11,3 +11,4 @@ struct  mat_t
 
 mat_t   init_mat(size_t row, size_t col, const std::vector<float>& data);
 void    display_mat(const mat_t& mat);
+size_t  size_mat(const mat_t& mat) { return mat.col * mat.row; }

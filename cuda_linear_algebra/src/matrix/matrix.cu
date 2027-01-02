@@ -1,4 +1,4 @@
-#include "matrice/matrice.hpp"
+#include "matrix/matrix.hpp"
 #include <iostream>
 #include <stdio.h>
 
@@ -10,18 +10,13 @@ mat_t   init_mat(size_t row, size_t col, const std::vector<float>& data)
     if (row * col != data.size())
         throw std::runtime_error("init_mat error: row * col must be equal to data.size");
 
-    mat_t   mat;
-    mat.col = col;
-    mat.row = row;
+    mat_t mat = {
+        .row = row,
+        .col = col,
+    };
 
-    try
-    {
-        mat.data = new float[data.size()];
-    }
-    catch(const std::bad_alloc& e)
-    {
-        throw std::runtime_error(e.what());
-    }
+    try { mat.data = new float[data.size()]; }
+    catch(const std::bad_alloc& e) { throw std::runtime_error(e.what()); }
 
     for (int i = 0 ; i < data.size() ; i++)
         mat.data[i] = data[i];

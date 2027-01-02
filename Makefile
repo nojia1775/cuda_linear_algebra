@@ -4,7 +4,7 @@ ARFLAGS     := rcs
 
 LIB_NAME	:= cuda_linear_algebra
 LIB         := lib$(LIB_NAME).a
-LIB_SRC     := cuda_linear_algebra/src/matrice/matrice.cu \
+LIB_SRC     := cuda_linear_algebra/src/matrice/matrix.cu \
 				cuda_linear_algebra/src/vector/vector.cu \
 				cuda_linear_algebra/src/vector/vec_add.cu \
 				cuda_linear_algebra/src/vector/vec_mul.cu \
